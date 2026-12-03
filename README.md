@@ -88,8 +88,13 @@ Depois abra `http://localhost:5173` no Chrome ou no Edge.
   haver eco. Fones de ouvido resolvem.
 - Firefox grava em WebM e pode não oferecer áudio do sistema; Safari tem suporte
   parcial e não captura áudio do sistema.
-- WebM gerado pelo MediaRecorder pode não trazer a duração no cabeçalho; alguns
-  players mostram a duração só depois de avançar. MP4 evita isso.
+- O MP4 gerado pelo MediaRecorder é **fragmentado (fMP4)** e não traz a duração
+  no cabeçalho. Chrome, Edge e VLC reproduzem normalmente; o player nativo do
+  Windows pode não mostrar a duração e, em alguns casos, não tocar o áudio.
+  Se isso acontecer, abra no VLC/Edge ou remuxe sem reencodar:
+  `ffmpeg -i rec.mp4 -c copy rec-compativel.mp4`.
+- O WebM do MediaRecorder também pode não trazer a duração; o comportamento
+  varia por player.
 - Gravações longas ficam na memória da aba — para sessões muito longas, prefira
   gravar em partes. Conteúdo protegido por DRM aparece preto.
 - O vídeo é perdido se a aba for fechada antes do download.
@@ -104,7 +109,9 @@ Depois abra `http://localhost:5173` no Chrome ou no Edge.
 
 ## Deploy
 
-GitHub Pages (HTTPS) — publicação pendente.
+🔗 [Ver online](https://szbradley9.github.io/gravador-tela/)
+
+GitHub Pages, servido por HTTPS (necessário para captura de tela e microfone).
 
 ## Licença
 

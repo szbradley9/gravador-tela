@@ -799,6 +799,24 @@ kbd {
   font-weight: 650;
 }
 
+.result-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 2px 0;
+  color: var(--faint);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.result-hint svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+  color: #f0b45c;
+}
+
 /* ---------- Painel ---------- */
 
 .panel {

@@ -87,6 +87,7 @@
     statusText: $("statusText"),
     statusMeta: $("statusMeta"),
     resultMeta: $("resultMeta"),
+    resultHint: $("resultHint"),
 
     qualitySelect: $("qualitySelect"),
     qualityHint: $("qualityHint"),
@@ -929,6 +930,7 @@
     els.liveActions.hidden = !live;
     els.reviewActions.hidden = !review;
     els.playback.hidden = !review;
+    els.resultHint.hidden = !review;
     els.countdownOverlay.hidden = !countdown;
     els.preparingOverlay.hidden = !busy;
 
