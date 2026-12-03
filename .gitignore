@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Build local
+*.zip
+
+# Ambiente / segredos
+.env
+.env.local
+
+# Gravações e arquivos de teste
+*.webm
+*.mp4
+docs/gravacoes/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

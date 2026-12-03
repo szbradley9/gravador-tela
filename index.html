@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rec — gravador de tela local com captura de microfone e áudio do sistema. Escolha o microfone, grave e baixe. Nada é enviado para a internet." />
+  <meta name="theme-color" content="#08090d" />
+  <meta property="og:title" content="Rec — grave a tela com a sua voz" />
+  <meta property="og:description" content="Gravador de tela 100% local: microfone selecionável, áudio do sistema, pausa e download. Projeto de portfólio frontend." />
+  <meta property="og:type" content="website" />
+  <title>Rec — gravador de tela com microfone</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#estudio">Pular para o estúdio</a>
+
+  <!-- Ícones (line icons) usados via <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-screen" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="19" height="13" rx="2.5" />
+      <path d="M8.5 20.5h7M12 17v3.5" />
+    </symbol>
+    <symbol id="i-record" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="2.8" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2M9 21.2h6" />
+    </symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24">
+      <path d="M9 5.6A3 3 0 0 1 15 6v4M9 9v1.8a3 3 0 0 0 4.6 2.5" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 10.2 5.2M18.5 11.5v.5M12 18v3.2M9 21.2h6" />
+      <path d="M3.5 3.5l17 17" />
+    </symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24">
+      <path d="M3 10.5v3M6.5 7.5v9M10 4.5v15M13.5 8v8M17 5.5v13M20.5 9.5v5" />
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z" />
+      <path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18 6.2a8.2 8.2 0 0 1 0 11.6" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M8.5 5v14M15.5 5v14" stroke-width="2.4" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.4v13.2L19 12 8 5.4Z" />
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.5v11M7.8 10.6 12 14.8l4.2-4.2" />
+      <path d="M4.5 17.5v1.7a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.7" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.5 6.5h15M9.5 6.5V4.2h5v2.3M7 6.5l.8 13a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4l.8-13" />
+      <path d="M10.2 10.5v6.2M13.8 10.5v6.2" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.8 20 5.6v6.1c0 4.4-3.2 7.9-8 9.5-4.8-1.6-8-5.1-8-9.5V5.6l8-2.8Z" />
+      <path d="m8.7 11.6 2.2 2.2 4.4-4.5" />
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13.4 2.8 5.2 14h6.4l-1 7.2 8.2-11.2h-6.4l1-7.2Z" />
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="12" r="2" />
+      <circle cx="15" cy="17" r="2" />
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m7 9.5 5 5 5-5" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3.2 21.4 20H2.6L12 3.2Z" />
+      <path d="M12 9.5v4.3M12 16.9v.1" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 6.5" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5.3l3.4 2" />
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M4.5 10.5A8 8 0 1 1 6.8 17" />
+      <path d="M4.5 4.5v6h6" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="./" aria-label="Rec — início">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Rec<span class="brand__dot">.</span></span>
+      </a>
+      <p class="header__tagline">Gravador de tela</p>
+      <p class="privacy-pill">
+        <svg aria-hidden="true"><use href="#i-shield" /></svg>
+        <span>Nada sai do seu navegador</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="container" id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span aria-hidden="true"></span> Ferramenta local · sem conta · sem instalação</p>
+      <h1 class="hero__title" id="hero-title">Grave a tela inteira<br /><em>com a sua voz.</em></h1>
+      <p class="hero__text">
+        Escolha a tela, o microfone e o áudio do sistema. Pause quando precisar
+        e baixe o vídeo no final — tudo acontece dentro do navegador.
+      </p>
+    </section>
+
+    <div class="banner" id="supportBanner" hidden role="alert">
+      <svg aria-hidden="true"><use href="#i-alert" /></svg>
+      <p>
+        Seu navegador não expõe <code>getDisplayMedia</code> ou <code>MediaRecorder</code>.
+        Use Chrome, Edge ou Firefox atualizados no computador.
+      </p>
+    </div>
+
+    <section class="studio" id="estudio" aria-labelledby="studio-title">
+      <h2 class="sr-only" id="studio-title">Estúdio de gravação</h2>
+
+      <div class="stage">
+        <div class="screen" id="screen" data-phase="idle">
+          <video class="screen__video" id="preview" muted playsinline autoplay hidden></video>
+          <video class="screen__video" id="playback" controls playsinline hidden></video>
+
+          <div class="screen__placeholder" id="placeholder">
+            <span class="screen__ring">
+              <svg aria-hidden="true"><use href="#i-screen" /></svg>
+            </span>
+            <h3>Sua tela aparece aqui</h3>
+            <p>Clique em gravar e escolha a tela, a janela ou a aba que quer capturar.</p>
+            <ul class="screen__chips" aria-label="Recursos da gravação">
+              <li>até 1080p</li>
+              <li>30 ou 60 fps</li>
+              <li>MP4 / WebM</li>
+            </ul>
+          </div>
+
+          <div class="screen__countdown" id="countdownOverlay" hidden>
+            <span class="screen__count" id="countdownNumber">3</span>
+            <small>Prepare a cena</small>
+          </div>
+
+          <div class="screen__live" id="liveBadge" hidden>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>REC</span>
+            <span class="screen__timer" id="liveTimer">00:00</span>
+          </div>
+
+          <div class="screen__paused" id="pausedOverlay" hidden>
+            <svg aria-hidden="true"><use href="#i-pause" /></svg>
+            Gravação pausada
+          </div>
+
+          <div class="screen__preparing" id="preparingOverlay" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            Preparando a captura…
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar__primary">
+            <button type="button" class="btn btn--record" id="recordBtn">
+              <span class="btn__dot" aria-hidden="true"></span>
+              <span id="recordLabel">Iniciar gravação</span>
+            </button>
+            <div class="toolbar__notes">
+              <p class="toolbar__status" id="statusText" aria-live="polite">Pronto para gravar</p>
+              <p class="toolbar__meta" id="statusMeta">Alta · 30 fps · Microfone</p>
+            </div>
+          </div>
+
+          <div class="toolbar__live" id="liveActions" hidden>
+            <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" title="Silenciar microfone (M)">
+              <svg aria-hidden="true"><use href="#i-mic" id="muteIcon" /></svg>
+              <span class="sr-only" id="muteLabel">Silenciar microfone</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="pauseBtn" title="Pausar (P)">
+              <svg aria-hidden="true"><use href="#i-pause" id="pauseIcon" /></svg>
+              <span id="pauseLabel">Pausar</span>
+            </button>
+            <button type="button" class="btn btn--stop" id="stopBtn" title="Parar gravação">
+              <svg aria-hidden="true"><use href="#i-stop" /></svg>
+              <span>Parar</span>
+            </button>
+          </div>
+
+          <div class="toolbar__review" id="reviewActions" hidden>
+            <button type="button" class="btn btn--ghost" id="discardBtn">
+              <svg aria-hidden="true"><use href="#i-trash" /></svg>
+              <span>Descartar</span>
+            </button>
+            <a class="btn btn--download" id="downloadBtn" href="#" download>
+              <svg aria-hidden="true"><use href="#i-download" /></svg>
+              <span>Baixar vídeo</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="result-meta" id="resultMeta" hidden></p>
+
+        <p class="stage__note">
+          <svg aria-hidden="true"><use href="#i-bolt" /></svg>
+          <span>
+            <strong>Dica:</strong> marque “Compartilhar áudio” na janela do navegador
+            para incluir os sons do computador junto com a sua voz.
+          </span>
+        </p>
+      </div>
+
+      <aside class="panel" aria-labelledby="config-title">
+        <div class="panel__head">
+          <h2 id="config-title">
+            <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+            Configurações
+          </h2>
+          <button type="button" class="link-btn" id="resetBtn" title="Voltar às configurações padrão">
+            <svg aria-hidden="true"><use href="#i-reset" /></svg>
+            Restaurar
+          </button>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="qualitySelect">Qualidade</label>
+          <div class="select-wrap">
+            <select id="qualitySelect">
+              <option value="high">Alta — 8 Mbps</option>
+              <option value="balanced">Equilibrada — 5 Mbps</option>
+              <option value="light">Leve — 2,5 Mbps</option>
+            </select>
+            <svg aria-hidden="true"><use href="#i-chevron" /></svg>
+          </div>
+          <p class="field__hint" id="qualityHint">Boa para tutoriais e código em tela.</p>
+        </div>
+
+        <fieldset class="field field--plain">
+          <legend class="field__label">Taxa de quadros</legend>
+          <div class="segmented" id="fpsGroup" role="group" aria-label="Taxa de quadros">
+            <button type="button" data-fps="30" class="is-active" aria-pressed="true">30 fps</button>
+            <button type="button" data-fps="60" aria-pressed="false">60 fps</button>
+          </div>
+          <p class="field__hint">60 fps deixa o movimento fluido, com arquivo maior.</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="countdownSelect">Contagem regressiva</label>
+          <div class="select-wrap">
+            <select id="countdownSelect">
+              <option value="0">Sem contagem</option>
+              <option value="3">3 segundos</option>
+              <option value="5">5 segundos</option>
+            </select>
+            <svg aria-hidden="true"><use href="#i-chevron" /></svg>
+          </div>
+        </div>
+
+        <hr class="panel__rule" />
+
+        <div class="field">
+          <div class="field__row">
+            <label class="field__label" for="micEnabled">Microfone</label>
+            <label class="switch">
+              <input type="checkbox" id="micEnabled" checked />
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="sr-only">Ativar captura do microfone</span>
+            </label>
+          </div>
+
+          <div class="select-wrap">
+            <select id="micSelect" aria-label="Escolher microfone">
+              <option value="default">Padrão do sistema</option>
+            </select>
+            <svg aria-hidden="true"><use href="#i-chevron" /></svg>
+          </div>
+
+          <div class="mic-test">
+            <button type="button" class="btn btn--small btn--ghost" id="micTestBtn">
+              <svg aria-hidden="true"><use href="#i-wave" /></svg>
+              <span id="micTestLabel">Testar</span>
+            </button>
+            <div class="meter" role="img" aria-label="Nível do microfone">
+              <span class="meter__fill" id="micMeterFill"></span>
+            </div>
+          </div>
+          <p class="field__hint" id="micHint">
+            Clique em testar para liberar o microfone e ver os níveis.
+          </p>
+        </div>
+
+        <div class="field">
+          <div class="field__row field__row--top">
+            <div>
+              <label class="field__label" for="systemAudio">Áudio do sistema</label>
+              <p class="field__hint">Sons do computador: vídeos, jogos, chamadas.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="systemAudio" checked />
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="sr-only">Capturar áudio do sistema</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="panel__note">
+          <svg aria-hidden="true"><use href="#i-shield" /></svg>
+          <span>O vídeo é montado no seu computador. Nenhum arquivo é enviado.</span>
+        </p>
+      </aside>
+    </section>
+
+    <section class="perks" aria-label="Por que este gravador">
+      <article class="perk">
+        <span class="perk__icon"><svg aria-hidden="true"><use href="#i-shield" /></svg></span>
+        <h3>100% local</h3>
+        <p>Sem upload, sem conta e sem servidor. O arquivo só existe enquanto a aba estiver aberta — até você baixar.</p>
+      </article>
+      <article class="perk">
+        <span class="perk__icon"><svg aria-hidden="true"><use href="#i-mic" /></svg></span>
+        <h3>Microfone selecionável</h3>
+        <p>Escolha a entrada certa, teste o nível antes de gravar e silencie com um clique durante a captura.</p>
+      </article>
+      <article class="perk">
+        <span class="perk__icon"><svg aria-hidden="true"><use href="#i-volume" /></svg></span>
+        <h3>Áudio mixado</h3>
+        <p>Microfone e som do sistema entram no mesmo vídeo, com pausa, retomada e contador de duração.</p>
+      </article>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div class="how__intro">
+        <p class="eyebrow"><span aria-hidden="true"></span> Como funciona</p>
+        <h2 id="how-title">Três passos,<br />zero instalação.</h2>
+        <p>
+          O navegador pede permissão para capturar a tela e o microfone. Você escolhe
+          a fonte, grava e baixa. Nada trafega pela rede.
+        </p>
+      </div>
+      <ol class="how__steps">
+        <li>
+          <span class="how__num">01</span>
+          <h3>Ajuste a entrada</h3>
+          <p>Selecione o microfone, teste o nível e defina qualidade, fps e contagem.</p>
+        </li>
+        <li>
+          <span class="how__num">02</span>
+          <h3>Escolha a tela</h3>
+          <p>No pedido do navegador, escolha tela inteira, janela ou aba. Marque “compartilhar áudio” para incluir o som do sistema.</p>
+        </li>
+        <li>
+          <span class="how__num">03</span>
+          <h3>Grave e baixe</h3>
+          <p>Pause quando quiser, pare no final e baixe o MP4 (ou WebM, se o navegador não gerar MP4).</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="compat" aria-labelledby="compat-title">
+      <div>
+        <h2 id="compat-title">Compatibilidade</h2>
+        <p>
+          Recomendado: <strong>Chrome</strong> ou <strong>Edge</strong> no computador.
+          Firefox grava em WebM e pode não capturar o áudio do sistema.
+          Safari tem suporte parcial e não grava áudio do sistema.
+        </p>
+      </div>
+      <ul class="compat__list">
+        <li><svg aria-hidden="true"><use href="#i-check" /></svg> Chrome / Edge — tela + mic + sistema</li>
+        <li><svg aria-hidden="true"><use href="#i-check" /></svg> Firefox — tela + mic (WebM)</li>
+        <li><svg aria-hidden="true"><use href="#i-clock" /></svg> Safari — suporte parcial</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__brand">
+        <span class="brand__mark brand__mark--small" aria-hidden="true"></span>
+        Rec<span class="brand__dot">.</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="footer__muted">gravador de tela local</span>
+      </p>
+      <p class="footer__muted footer__shortcuts">
+        Atalhos: <kbd>R</kbd> gravar/parar · <kbd>P</kbd> pausar · <kbd>M</kbd> microfone
+      </p>
+      <p class="footer__muted">
+        Feito com <code>getDisplayMedia</code> + <code>MediaRecorder</code>, sem bibliotecas.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg aria-hidden="true"><use href="#i-alert" id="toastIcon" /></svg>
+    <p id="toastText"></p>
+    <button type="button" class="toast__close" id="toastClose" aria-label="Fechar aviso">
+      <svg aria-hidden="true"><use href="#i-close" /></svg>
+    </button>
+  </div>
+
+  <noscript>
+    <p class="noscript">Este gravador precisa de JavaScript para capturar a tela e o microfone.</p>
+  </noscript>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
